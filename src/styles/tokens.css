@@ -1,0 +1,68 @@
+/*
+ * DESIGN TOKENS — Hệ Thống Màu "Tối Giản Editorial"
+ * Tinh thần: Ấn phẩm biên tập hiện đại — nền trắng ngà sạch, chữ & viền đen mực sắc nét,
+ * điểm nhấn chính Xanh Cobalt và điểm nhấn phụ Vàng Pastel / Đỏ San Hô.
+ * Tuyệt đối phẳng (Flat Design): không gradient bóng bẩy hay glassmorphism.
+ */
+
+:root {
+  /* =========================================================================
+   * 1. BẢNG MÀU EDITORIAL (65% Ngà / 20% Đen Mực / 10% Cobalt / 5% Nhấn phụ)
+   * ========================================================================= */
+  --color-bg-ivory: #FAF8F3; /* Nền sáng chính — 65%, sạch và êm mắt */
+  --color-bg-ivory-alt: #F2EFE7; /* Nền sáng phụ đậm hơn 1 nấc nhẹ phân tách chặng */
+  --color-surface: #FFFFFF; /* Nền thẻ card / bưu thiếp nổi bật nhẹ trên nền ngà */
+  --color-ink: #1D232A; /* Đen mực — 20%, chữ chính, viền 2px & solid shadow */
+  --color-ink-muted: #525B66; /* Xám mực cho mô tả phụ, chú thích */
+  --color-cobalt: #234EC2; /* Xanh Cobalt — 10%, CTA chính, highlight ngày giờ, link */
+  --color-cobalt-dark: #193A94; /* Trạng thái hover của nút Cobalt */
+  --color-pastel-yellow: #FDE28A; /* Vàng Pastel — bong bóng thoại Chibi, nhãn giờ vàng */
+  --color-coral: #D64E40; /* Đỏ San Hô — badge quan trọng & con dấu chốt kèo */
+
+  /* =========================================================================
+   * 2. ALIAS NGỮ NGHĨA (Semantic Tokens)
+   * ========================================================================= */
+  --bg-page: var(--color-bg-ivory);
+  --bg-page-alt: var(--color-bg-ivory-alt);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-muted);
+  --text-inverse: var(--color-bg-ivory);
+  --border-primary: var(--color-ink);
+
+  /* =========================================================================
+   * 3. TYPOGRAPHY (Hỗ trợ đầy đủ dấu tiếng Việt)
+   * ========================================================================= */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-headline: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+
+  --tracking-headline: -0.02em;
+  --tracking-eyebrow: 0.14em;
+  --leading-display-vi: 1.15;
+  --leading-headline-vi: 1.08;
+  --leading-body-vi: 1.55;
+
+  /* =========================================================================
+   * 4. QUY TẮC VIỀN PHẲNG & BO GÓC
+   * ========================================================================= */
+  --border-width-thin: 1.5px;
+  --border-width-base: 2px;
+  --border-width-thick: 3px;
+
+  --frame-inset: 16px;
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* =========================================================================
+   * 5. OFFSET SHADOW ĐẶC (Solid Hard Shadow — Đen Mực, tuyệt đối không blur)
+   * ========================================================================= */
+  --shadow-none: none;
+  --shadow-solid-sm: 3px 3px 0 0 var(--color-ink);
+  --shadow-solid-md: 4px 4px 0 0 var(--color-ink);
+  --shadow-solid-lg: 6px 6px 0 0 var(--color-ink);
+  --shadow-solid-ivory: 4px 4px 0 0 var(--color-bg-ivory);
+}
