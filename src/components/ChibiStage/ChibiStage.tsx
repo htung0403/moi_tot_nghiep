@@ -12,15 +12,12 @@ import {
   useReducedMotion,
 } from 'framer-motion';
 import {
-  CalendarPlus,
   Check,
   ChevronDown,
-  GraduationCap,
   MapPin,
   MessageCircle,
 } from 'lucide-react';
 import type { EventConfig } from '../../types/event';
-import { downloadIcsFile } from '../../utils/calendar';
 import {
   parseGuestParam,
   personalizeSpeechLines,
@@ -68,7 +65,7 @@ export function ChibiStage({
   guestInfo: externalGuestInfo,
   isDarkBackdrop = false,
 }: ChibiStageProps) {
-  const { chibi, graduate, hero, location } = config;
+  const { chibi, hero, location } = config;
   const shouldReduceMotion = useReducedMotion();
   const squashControls = useAnimationControls();
 
@@ -139,11 +136,6 @@ export function ChibiStage({
     } catch {
       showToast('Không thể tự động sao chép, vui lòng thử lại.');
     }
-  };
-
-  const handleSaveCalendar = () => {
-    downloadIcsFile(config);
-    showToast('Đang tải tệp lịch (.ics)...');
   };
 
   const handleChibiTap = (event: MouseEvent<HTMLButtonElement>) => {
@@ -230,7 +222,7 @@ export function ChibiStage({
             className="flex w-full flex-col items-center gap-2 text-center"
           >
             <div
-              className={`flex w-full items-center justify-between border-y-[1.5px] py-1.5 transition-colors duration-[450ms] ${isDarkBackdrop ? 'border-bg-ivory/60' : 'border-ink'
+              className={`flex w-full items-center justify-center border-y-[1.5px] py-1.5 transition-colors duration-[450ms] ${isDarkBackdrop ? 'border-bg-ivory/60' : 'border-ink'
                 }`}
             >
               <span
@@ -238,10 +230,6 @@ export function ChibiStage({
                   }`}
               >
                 {hero.eyebrow}
-              </span>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-tag bg-coral px-2 py-0.5 font-body text-[10px] font-extrabold text-surface">
-                <GraduationCap className="h-3 w-3" aria-hidden="true" />
-                {graduate.classOfLabel}
               </span>
             </div>
 
@@ -347,13 +335,13 @@ export function ChibiStage({
             </motion.div>
           </div>
 
-          {/* Cụm 2 nút hành động: chính Cobalt (#234EC2) & phụ Trắng (#FFFFFF) */}
+          {/* Nút hành động chính Cobalt (#234EC2) căn giữa gọn đẹp */}
           <footer className="w-full">
             <motion.div
               variants={actionsStaggerVariants}
               initial="hidden"
               animate="visible"
-              className="grid w-full grid-cols-2 gap-2.5 sm:gap-3"
+              className="mx-auto flex w-full max-w-[320px] justify-center"
             >
               <motion.a
                 variants={actionButtonVariants}
@@ -361,7 +349,7 @@ export function ChibiStage({
                 href={location.googleMapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-card border-2 border-ink bg-cobalt px-3 py-2.5 font-body text-xs font-extrabold text-bg-ivory shadow-solid-md transition-colors hover:bg-cobalt-dark sm:text-sm"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-card border-2 border-ink bg-cobalt px-4 py-2.5 font-body text-sm font-extrabold text-bg-ivory shadow-solid-md transition-colors hover:bg-cobalt-dark"
               >
                 <MapPin
                   className="h-4 w-4 shrink-0 text-pastel-yellow"
@@ -369,20 +357,6 @@ export function ChibiStage({
                 />
                 <span>Xem đường đi</span>
               </motion.a>
-
-              <motion.button
-                type="button"
-                variants={actionButtonVariants}
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                onClick={handleSaveCalendar}
-                className="inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-card border-2 border-ink bg-surface px-3 py-2.5 font-body text-xs font-extrabold text-ink shadow-solid-md transition-colors hover:bg-pastel-yellow sm:text-sm"
-              >
-                <CalendarPlus
-                  className="h-4 w-4 shrink-0 text-cobalt"
-                  aria-hidden="true"
-                />
-                <span>Lưu lịch</span>
-              </motion.button>
             </motion.div>
 
             <a

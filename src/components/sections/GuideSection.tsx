@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Check, Copy, LifeBuoy, PhoneCall, Shirt } from 'lucide-react';
+import { Check, Copy, LifeBuoy, PhoneCall } from 'lucide-react';
 import type { EventConfig } from '../../types/event';
 import { toastVariants } from '../ChibiStage/animations';
 import {
@@ -17,7 +17,7 @@ interface GuideSectionProps {
 
 /**
  * Chặng 4 (Guide) — Trở lại nền sáng Trắng Ngà (#FAF8F3):
- * - Các thẻ Dresscode & Liên hệ dùng nền #FFFFFF viền #1D232A + solid shadow #1D232A.
+ * - Thẻ Liên hệ cứu trợ khi lạc dùng nền #FFFFFF viền #1D232A + solid shadow #1D232A.
  * - Các nút gọi nhanh dùng Cobalt #234EC2 (liên hệ chính) và Vàng Pastel #FDE28A (bạn hỗ trợ).
  */
 export function GuideSection({
@@ -78,7 +78,7 @@ export function GuideSection({
   return (
     <ScrollRevealSection
       sectionId="guide"
-      ariaLabel="Cẩm nang dự lễ, dresscode và liên hệ cứu trợ"
+      ariaLabel="Liên hệ và đường dây cứu trợ khi lạc đường"
       backdropSlot={
         <>
           <LogoWatermark
@@ -106,69 +106,18 @@ export function GuideSection({
                 : 'border-ink bg-ink text-bg-ivory'
             }`}
           >
-            Chặng 04 • Cẩm Nang Dự Lễ
+            Chặng 04 • Đường Dây Cứu Trợ
           </span>
           <h2
             className={`mt-2.5 font-headline text-4xl leading-[1.06] font-extrabold tracking-[-0.02em] uppercase transition-colors duration-[450ms] sm:text-5xl ${
               isDarkBackdrop ? 'text-bg-ivory' : 'text-ink'
             }`}
           >
-            Dresscode & Lạc Đường Alo Ngay
+            Lạc Đường Alo Ngay
           </h2>
         </ScrollRevealItem>
 
-        {/* Khối 1: Bảng màu in ấn Dresscode trên thẻ #FFFFFF viền #1D232A */}
-        <ScrollRevealItem>
-          <article className="border-2 border-ink bg-surface p-4 shadow-solid-md sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-ink pb-2.5">
-              <span className="inline-flex items-center gap-1 rounded-tag border-[1.5px] border-ink bg-pastel-yellow px-2.5 py-0.5 font-body text-[11px] font-extrabold text-ink uppercase">
-                <Shirt className="h-3.5 w-3.5" aria-hidden="true" />
-                Bảng Màu Dresscode
-              </span>
-              <span className="font-mono text-[10px] font-bold tracking-wider text-ink-muted uppercase">
-                EDITORIAL SWATCH • 2026
-              </span>
-            </div>
-
-            <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {guide.dresscodeColors.map((swatch, idx) => (
-                <div
-                  key={swatch.hex}
-                  className="flex flex-col border-2 border-ink bg-bg-ivory shadow-solid-sm"
-                >
-                  <div
-                    style={{ backgroundColor: swatch.hex }}
-                    className="relative h-14 w-full border-b-2 border-ink"
-                    aria-hidden="true"
-                  >
-                    <span className="absolute right-1 bottom-1 border border-ink bg-surface px-1 py-0.5 font-mono text-[9px] leading-none font-extrabold text-ink">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <div className="p-2 text-left">
-                    <p className="font-body text-xs leading-tight font-extrabold text-ink">
-                      {swatch.name}
-                    </p>
-                    <p className="mt-0.5 font-mono text-[10px] font-bold text-ink-muted uppercase">
-                      {swatch.hex}
-                    </p>
-                    {swatch.note ? (
-                      <p className="mt-0.5 font-body text-[10px] leading-tight font-medium text-ink-muted">
-                        {swatch.note}
-                      </p>
-                    ) : null}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-3.5 border-l-[3px] border-cobalt bg-bg-ivory-alt px-3 py-2 font-body text-xs leading-relaxed font-medium text-ink-muted sm:text-sm">
-              {guide.dresscodeSummary}
-            </p>
-          </article>
-        </ScrollRevealItem>
-
-        {/* Khối 2: Lạc đường alo ngay trên thẻ #FFFFFF viền #1D232A */}
+        {/* Thẻ liên hệ cứu trợ khi lạc trên nền #FFFFFF viền #1D232A */}
         <ScrollRevealItem>
           <article className="border-2 border-ink bg-surface p-4 shadow-solid-md sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-ink pb-2.5">

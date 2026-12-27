@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { CalendarPlus, Clock, Sparkles, Star } from 'lucide-react';
+import { Clock, Sparkles, Star } from 'lucide-react';
 import type { AccentTone, EventConfig } from '../../types/event';
-import { downloadIcsFile } from '../../utils/calendar';
 import {
   ChibiPoseBadge,
   ScrollRevealItem,
@@ -271,21 +270,6 @@ export function ScheduleSection({
               );
             })}
           </ol>
-
-          {/* 4. Nút thêm lịch nhanh */}
-          <ScrollRevealItem>
-            <button
-              type="button"
-              onClick={() => downloadIcsFile(config)}
-              className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-card border-2 border-ink bg-cobalt px-4 py-3 font-body text-sm font-extrabold text-bg-ivory shadow-solid-md transition-colors hover:bg-cobalt-dark active:translate-x-[2px] active:translate-y-[2px]"
-            >
-              <CalendarPlus
-                className="h-4 w-4 shrink-0 text-pastel-yellow"
-                aria-hidden="true"
-              />
-              <span>Lưu ngay vào lịch điện thoại (.ics)</span>
-            </button>
-          </ScrollRevealItem>
         </div>
       </div>
     </ScrollRevealSection>

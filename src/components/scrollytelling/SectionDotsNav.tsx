@@ -11,7 +11,7 @@ const SECTION_NAV_ITEMS: readonly SectionNavItem[] = [
   { id: 'hero', label: 'Mở đầu' },
   { id: 'schedule', label: 'Thời gian' },
   { id: 'location', label: 'Địa điểm' },
-  { id: 'guide', label: 'Cẩm nang' },
+  { id: 'guide', label: 'Liên hệ' },
   { id: 'finale', label: 'Chốt kèo' },
 ];
 

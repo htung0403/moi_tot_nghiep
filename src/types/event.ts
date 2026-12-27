@@ -64,7 +64,7 @@ export interface ScheduleMilestone {
 }
 
 export interface EventSchedule {
-  /** Ngày theo chuẩn ISO (YYYY-MM-DD) dùng cho .ics và countdown */
+  /** Ngày theo chuẩn ISO (YYYY-MM-DD) dùng cho countdown */
   dateISO: string;
   /** Giờ bắt đầu theo định dạng 24h (HH:mm) */
   startTime: string;
@@ -104,12 +104,6 @@ export interface LocationConfig {
   campusBgImage: string;
 }
 
-export interface DresscodeColor {
-  name: string;
-  hex: string;
-  note?: string;
-}
-
 export interface RescueContact {
   id: string;
   /** Vai trò (vd: "Chính chủ", "Bạn hỗ trợ đón khách") */
@@ -121,10 +115,6 @@ export interface RescueContact {
 }
 
 export interface GuideConfig {
-  /** Gợi ý trang phục tóm tắt */
-  dresscodeSummary: string;
-  /** Bảng màu dresscode gợi ý (tên màu + mã hex) */
-  dresscodeColors: DresscodeColor[];
   /** Danh sách liên hệ cứu trợ khi lạc đường */
   rescueContacts: RescueContact[];
 }

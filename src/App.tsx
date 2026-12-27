@@ -108,7 +108,7 @@ export function App() {
             isDarkBackdrop={isDarkBackdrop}
           />
 
-          {/* Chặng 4: Guide — Dresscode & đội cứu trợ khi lạc */}
+          {/* Chặng 4: Guide — Đội cứu trợ & liên hệ khi lạc */}
           <GuideSection config={eventConfig} isDarkBackdrop={isDarkBackdrop} />
 
           {/* Chặng 5: Finale — Chốt kèo & Chế độ hậu lễ (chibi-celebrate.webp) */}

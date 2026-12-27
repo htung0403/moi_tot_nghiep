@@ -2,7 +2,6 @@ import { useMemo, useRef, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUp,
-  CalendarPlus,
   Camera,
   CheckCircle2,
   GraduationCap,
@@ -11,7 +10,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { EventConfig } from '../../types/event';
-import { downloadIcsFile } from '../../utils/calendar';
 import {
   parseGuestParam,
   type ParsedGuestInfo,
@@ -61,8 +59,7 @@ function saveStoredConfirmation(): void {
 /**
  * Chặng 5 (Finale) — Đảo ngược tương phản sang nền tối Đen Mực (#1D232A):
  * - Chữ chính #FAF8F3; Chibi đặt trong thẻ bưu thiếp #FAF8F3 viền gọn để không chìm viền đen.
- * - Nút "Xác nhận sẽ tới!" nền #FDE28A chữ #1D232A; nút "Lưu lịch" nền #234EC2 chữ #FAF8F3.
- * - Con dấu "ĐÃ CHỐT KÈO" dùng Đỏ San Hô #D64E40; confetti lấy đúng 4 màu Editorial.
+ * - Nút "Xác nhận sẽ tới!" nền #FDE28A chữ #1D232A; con dấu "ĐÃ CHỐT KÈO" dùng Đỏ San Hô #D64E40.
  */
 export function FinaleSection({
   config,
@@ -255,13 +252,13 @@ export function FinaleSection({
                 </motion.a>
               </div>
             ) : (
-              <div className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="mt-6 flex flex-col gap-2.5">
                 {/* Nút Xác nhận sẽ tới! — Vàng Pastel #FDE28A chữ Đen Mực #1D232A */}
                 <motion.button
                   type="button"
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
                   onClick={handleConfirmAttendance}
-                  className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-card border-2 border-bg-ivory bg-pastel-yellow px-4 py-2.5 font-body text-sm font-extrabold text-ink transition-colors hover:bg-bg-ivory"
+                  className="inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-card border-2 border-bg-ivory bg-pastel-yellow px-4 py-3 font-body text-sm font-extrabold text-ink transition-colors hover:bg-bg-ivory sm:text-base"
                 >
                   {isConfirmed ? (
                     <CheckCircle2
@@ -277,20 +274,6 @@ export function FinaleSection({
                   <span>
                     {isConfirmed ? 'Bắn pháo tiếp!' : 'Xác nhận sẽ tới!'}
                   </span>
-                </motion.button>
-
-                {/* Nút Lưu lịch — Xanh Cobalt #234EC2 chữ Trắng Ngà #FAF8F3 */}
-                <motion.button
-                  type="button"
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                  onClick={() => downloadIcsFile(config)}
-                  className="inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-card border-2 border-bg-ivory bg-cobalt px-4 py-2.5 font-body text-sm font-extrabold text-bg-ivory transition-colors hover:bg-cobalt-dark"
-                >
-                  <CalendarPlus
-                    className="h-4 w-4 shrink-0 text-pastel-yellow"
-                    aria-hidden="true"
-                  />
-                  <span>Lưu vào lịch (.ics)</span>
                 </motion.button>
               </div>
             )}
