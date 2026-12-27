@@ -100,7 +100,9 @@ async function fetchFontBuffer(
   fallbackCdnUrl: string,
 ): Promise<ArrayBuffer> {
   try {
-    const localRes = await fetch(localUrl);
+    const localRes = await fetch(localUrl, {
+      headers: { 'x-og-bypass': '1' },
+    });
     if (localRes.ok) {
       return await localRes.arrayBuffer();
     }
@@ -128,7 +130,9 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
 
 async function fetchChibiPngDataUri(requestUrl: string): Promise<string | null> {
   try {
-    const res = await fetch(new URL('/image/chibi-og.png', requestUrl));
+    const res = await fetch(new URL('/image/chibi-og.png', requestUrl), {
+      headers: { 'x-og-bypass': '1' },
+    });
     if (!res.ok) return null;
     const buffer = await res.arrayBuffer();
     return `data:image/png;base64,${arrayBufferToBase64(buffer)}`;
@@ -280,7 +284,7 @@ export async function GET(request: Request): Promise<Response> {
                   alignItems: 'center',
                   backgroundColor: '#D64E40',
                   color: '#FFFFFF',
-                  border: '2.5px solid #1D232A',
+                  border: '3px solid #1D232A',
                   borderRadius: '6px',
                   boxShadow: '4px 4px 0px #1D232A',
                   padding: '8px 18px',
@@ -443,12 +447,20 @@ export async function GET(request: Request): Promise<Response> {
       },
     );
 
-    imageResponse.headers.set(
-      'Cache-Control',
-      'public, immutable, no-transform, max-age=31536000',
-    );
-    return imageResponse;
-  } catch {
+    // Đợi render hoàn tất ngay trong try/catch để bắt mọi lỗi Satori/WASM
+    // và gắn Content-Length chính xác cho crawler Zalo/Messenger
+    const pngBuffer = await imageResponse.arrayBuffer();
+
+    return new Response(pngBuffer, {
+      status: 200,
+      headers: {
+        'Content-Type': 'image/png',
+        'Content-Length': String(pngBuffer.byteLength),
+        'Cache-Control': 'public, immutable, no-transform, max-age=31536000',
+      },
+    });
+  } catch (error) {
+    console.error('[api/og] Failed to render OG image:', error);
     return Response.redirect(
       new URL('/image/og-preview.jpg', request.url),
       302,
