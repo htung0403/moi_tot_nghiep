@@ -1,8 +1,7 @@
 import { ImageResponse } from '@vercel/og';
 
-export const config = {
-  runtime: 'edge',
-};
+// Chạy trên Vercel Node.js Function (giới hạn 250 MB thay vì 1 MB của Edge Hobby plan)
+// nhưng vẫn dùng Web Standard GET(request: Request) và được CDN cache 1 năm.
 
 const DEFAULT_PREFIX = 'Thân mời';
 const MAX_NAME_LENGTH = 45;
@@ -138,7 +137,7 @@ async function fetchChibiPngDataUri(requestUrl: string): Promise<string | null> 
   }
 }
 
-export default async function handler(request: Request): Promise<Response> {
+export async function GET(request: Request): Promise<Response> {
   try {
     const url = new URL(request.url);
     const guest = resolveGuestFromUrl(url);
@@ -160,7 +159,7 @@ export default async function handler(request: Request): Promise<Response> {
     const isLongGuest =
       (guestName?.length ?? 0) > 18 || guestPrefix.length > 12;
 
-    return new ImageResponse(
+    const imageResponse = new ImageResponse(
       (
         <div
           style={{
@@ -441,11 +440,14 @@ export default async function handler(request: Request): Promise<Response> {
             style: 'normal',
           },
         ],
-        headers: {
-          'Cache-Control': 'public, immutable, no-transform, max-age=31536000',
-        },
       },
     );
+
+    imageResponse.headers.set(
+      'Cache-Control',
+      'public, immutable, no-transform, max-age=31536000',
+    );
+    return imageResponse;
   } catch {
     return Response.redirect(
       new URL('/image/og-preview.jpg', request.url),
