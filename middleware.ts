@@ -171,9 +171,6 @@ export default async function middleware(request: Request): Promise<Response> {
       `${guest.prefix} ${guest.name} đến chung vui Lễ Tốt Nghiệp tại HCMUTE — Thứ Bảy, 20/06/2026 (08:30 - 11:30).`,
     );
     const safeUrl = escapeHtml(request.url);
-    const safeOgImageUrl = escapeHtml(
-      `${url.origin}/api/og?${url.searchParams.toString()}`,
-    );
 
     html = replaceOrInsertTitle(html, safeTitle);
     html = replaceOrInsertMeta(html, 'name', 'description', safeDescription);
@@ -185,14 +182,6 @@ export default async function middleware(request: Request): Promise<Response> {
       safeDescription,
     );
     html = replaceOrInsertMeta(html, 'property', 'og:url', safeUrl);
-    html = replaceOrInsertMeta(html, 'property', 'og:image', safeOgImageUrl);
-    html = replaceOrInsertMeta(
-      html,
-      'property',
-      'og:image:secure_url',
-      safeOgImageUrl,
-    );
-    html = replaceOrInsertMeta(html, 'property', 'og:image:type', 'image/png');
     html = replaceOrInsertMeta(html, 'name', 'twitter:title', safeTitle);
     html = replaceOrInsertMeta(
       html,
@@ -200,7 +189,6 @@ export default async function middleware(request: Request): Promise<Response> {
       'twitter:description',
       safeDescription,
     );
-    html = replaceOrInsertMeta(html, 'name', 'twitter:image', safeOgImageUrl);
 
     return new Response(html, {
       status: 200,

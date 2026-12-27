@@ -4,7 +4,6 @@
     "target": "ES2022",
     "lib": ["ES2023", "WebWorker"],
     "module": "ESNext",
-    "jsx": "react-jsx",
     "skipLibCheck": true,
 
     "moduleResolution": "bundler",
@@ -19,5 +18,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["middleware.ts", "api/**/*.ts", "api/**/*.tsx"]
+  "include": ["middleware.ts"]
 }
