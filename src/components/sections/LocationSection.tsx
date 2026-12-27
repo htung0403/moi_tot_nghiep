@@ -86,8 +86,8 @@ export function LocationSection({
     <ScrollRevealSection
       sectionId="location"
       ariaLabel="Địa điểm tổ chức lễ tốt nghiệp"
-      containerClassName="max-w-[480px] lg:max-w-[1000px]"
-      className={`border-b-2 pt-24 pb-14 transition-colors duration-[450ms] sm:pt-24 sm:pb-16 ${
+      containerClassName="max-w-[480px] lg:max-w-[960px]"
+      className={`border-b-2 pt-24 pb-10 transition-colors duration-[450ms] lg:py-12 ${
         isDarkBackdrop
           ? 'border-bg-ivory/35 text-bg-ivory'
           : 'border-ink text-ink'
@@ -95,7 +95,7 @@ export function LocationSection({
     >
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-10">
         {/* Cột Chibi cầm bản đồ bên TRÁI desktop để bàn tay chỉ phải hướng trực tiếp vào bản đồ */}
-        <div className="lg:sticky lg:top-20">
+        <div className="lg:sticky lg:top-16">
           <ChibiPoseBadge
             src={chibi.poses.location}
             fallbackSrc={chibi.poses.hero}
@@ -109,7 +109,7 @@ export function LocationSection({
         </div>
 
         {/* Cột nội dung chính bên PHẢI desktop: Thông tin trường, gửi xe, Google Maps & CTA */}
-        <div className="flex flex-col gap-4 sm:gap-5">
+        <div className="flex flex-col gap-3.5 sm:gap-4 lg:gap-3.5">
           {/* 1. Tiêu đề chặng */}
           <ScrollRevealItem className="text-center lg:text-left">
             <span className="inline-block rounded-tag border-2 border-ink bg-coral px-3 py-0.5 font-body text-[11px] font-extrabold tracking-[0.14em] text-surface uppercase shadow-solid-sm">
@@ -213,7 +213,7 @@ export function LocationSection({
                   </span>
                 </div>
 
-                <div className="relative aspect-[4/3] w-full overflow-hidden border-2 border-ink bg-surface md:aspect-[16/9]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-2 border-ink bg-surface md:aspect-[16/9] lg:max-h-[285px]">
                   <iframe
                     title={`Bản đồ ${location.universityName}`}
                     src={location.googleMapsEmbedSrc}

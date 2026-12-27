@@ -87,7 +87,7 @@ export function ScheduleSection({
       ariaLabel="Thời gian và khung giờ vàng lễ tốt nghiệp"
       containerClassName="max-w-[480px] lg:max-w-[960px]"
       backdropSlot={<FloatingMotifs preset="schedule" variant="light" />}
-      className={`border-b-2 transition-colors duration-[450ms] ${
+      className={`border-b-2 py-10 transition-colors duration-[450ms] lg:py-12 ${
         isDarkBackdrop
           ? 'border-bg-ivory/35 text-bg-ivory'
           : 'border-ink text-ink'
@@ -109,14 +109,14 @@ export function ScheduleSection({
         </div>
 
         {/* Cột nội dung chính */}
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4 lg:gap-3.5">
           {/* 1. Poster Header + Ngày lễ trên khung Trắng #FFFFFF viền Đen mực #1D232A */}
           <ScrollRevealItem className="text-center lg:text-left">
             <span className="inline-block rounded-tag border-2 border-ink bg-pastel-yellow px-3 py-0.5 font-body text-[11px] font-extrabold tracking-[0.14em] text-ink uppercase">
               Chặng 02 • Thời Gian & Khung Giờ Vàng
             </span>
 
-            <div className="mt-3 border-2 border-ink bg-surface px-4 py-5 text-center text-ink shadow-solid-md lg:px-6">
+            <div className="mt-2.5 border-2 border-ink bg-surface px-4 py-4 text-center text-ink shadow-solid-md lg:px-6 lg:py-4">
               <p className="font-body text-[11px] font-extrabold tracking-[0.16em] text-cobalt uppercase">
                 Save The Date
               </p>
@@ -193,7 +193,7 @@ export function ScheduleSection({
 
           {/* 3. Timeline dọc — mốc giờ chính highlight bằng nền Cobalt #234EC2 chữ #FAF8F3 */}
           <ol
-            className={`relative flex flex-col gap-4 border-l-2 pl-5 transition-colors duration-[450ms] ${
+            className={`relative flex flex-col gap-3 border-l-2 pl-5 transition-colors duration-[450ms] ${
               isDarkBackdrop ? 'border-bg-ivory/75' : 'border-ink'
             }`}
           >
@@ -212,8 +212,8 @@ export function ScheduleSection({
                   <article
                     className={
                       isGoldenHour
-                        ? 'border-2 border-ink bg-cobalt p-4 text-bg-ivory shadow-solid-md'
-                        : 'border-2 border-ink bg-surface p-4 text-ink shadow-solid-sm'
+                        ? 'border-2 border-ink bg-cobalt p-3.5 text-bg-ivory shadow-solid-md'
+                        : 'border-2 border-ink bg-surface p-3.5 text-ink shadow-solid-sm'
                     }
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">

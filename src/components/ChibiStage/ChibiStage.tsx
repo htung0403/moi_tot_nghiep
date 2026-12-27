@@ -245,14 +245,14 @@ export function ChibiStage({
               </span>
             </div>
 
-                {/* Thẻ Nameplate Editorial 2 ngăn khi có tên khách, hoặc badge vàng 1 ngăn mặc định */}
-          <div className="mt-1 flex max-w-full justify-center">
-                <GuestNameplate
-                  name={guestName}
-                  prefix={guestPrefix}
-                  fallbackText={hero.defaultGuestFallback}
-                />
-              </div>
+          {/* Thẻ Nameplate Editorial 2 ngăn khi có tên khách, hoặc badge vàng 1 ngăn mặc định */}
+          <div className="mt-1.5 flex max-w-full justify-center">
+            <GuestNameplate
+              name={guestName}
+              prefix={guestPrefix}
+              fallbackText={hero.defaultGuestFallback}
+            />
+          </div>
 
               {isDebugBoard ? (
                 <p className="rounded-tag border border-ink bg-coral px-2.5 py-0.5 font-mono text-[10px] font-bold text-surface">
@@ -291,9 +291,9 @@ export function ChibiStage({
               animate="visible"
               style={{
                 aspectRatio: `${CHIBI_IMAGE_DIMENSIONS.width} / ${CHIBI_IMAGE_DIMENSIONS.height}`,
-                width: `min(100%, 480px, calc(74svh * ${IMAGE_RATIO}))`,
+                width: `min(100%, 480px, calc(71svh * ${IMAGE_RATIO}))`,
               }}
-              className="max-h-[86svh] max-w-[440px] mix-blend-multiply md:max-w-[480px]"
+              className="max-h-[84svh] max-w-[440px] mix-blend-multiply md:max-w-[480px]"
             >
               {/* Tầng 2: Idle Loop cực nhẹ quanh tâm xoay ở đáy nhân vật */}
               <motion.div
@@ -386,8 +386,15 @@ export function ChibiStage({
             </motion.div>
 
             <a
-              href="#story-schedule"
-              className={`mt-4 flex items-center justify-center gap-1 font-body text-[11px] font-bold tracking-[0.1em] uppercase transition-colors duration-[450ms] ${isDarkBackdrop
+              href="#schedule"
+              onClick={(event) => {
+                event.preventDefault();
+                document.getElementById('schedule')?.scrollIntoView({
+                  behavior: shouldReduceMotion ? 'auto' : 'smooth',
+                  block: 'start',
+                });
+              }}
+              className={`mt-4 flex cursor-pointer items-center justify-center gap-1 font-body text-[11px] font-bold tracking-[0.1em] uppercase transition-colors duration-[450ms] ${isDarkBackdrop
                   ? 'text-bg-ivory/85 hover:text-pastel-yellow'
                   : 'text-ink-muted hover:text-cobalt'
                 }`}

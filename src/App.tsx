@@ -9,6 +9,7 @@ import {
   BackgroundStage,
   ScrollProgressBar,
   ScrollRevealSection,
+  SectionDotsNav,
   StickyMiniChibi,
 } from './components/scrollytelling';
 import {
@@ -117,6 +118,9 @@ export function App() {
             isDarkBackdrop={isDarkBackdrop}
           />
         </main>
+
+        {/* Thanh điều hướng nhanh 5 chấm cố định bên phải trên desktop */}
+        <SectionDotsNav currentSection={activeSection} />
 
         {/* Chibi mini gắn góc dưới phải, tự đổi tư thế theo chặng đang xem */}
         <StickyMiniChibi

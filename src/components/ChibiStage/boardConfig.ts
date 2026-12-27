@@ -27,7 +27,7 @@ export interface BoardOverlayRect {
  */
 export const BOARD_OVERLAY_RECT: BoardOverlayRect = {
   top: 63.4,
-  left: 25.2,
-  width: 49.6,
+  left: 26.4,
+  width: 47.2,
   height: 22.8,
 };

@@ -59,7 +59,7 @@ export function ScrollRevealSection({
   if (disableReveal) {
     return (
       <section
-        id={`story-${sectionId}`}
+        id={sectionId}
         data-story-section={sectionId}
         aria-label={ariaLabel}
         className={`relative min-h-[100svh] w-full ${className}`}
@@ -71,7 +71,7 @@ export function ScrollRevealSection({
 
   return (
     <section
-      id={`story-${sectionId}`}
+      id={sectionId}
       data-story-section={sectionId}
       aria-label={ariaLabel}
       className={`relative flex min-h-[100svh] w-full flex-col justify-center overflow-x-clip px-3 py-14 sm:px-6 sm:py-16 ${className}`}
