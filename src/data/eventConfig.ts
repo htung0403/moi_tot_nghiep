@@ -24,7 +24,7 @@ export const eventConfig: EventConfig = {
     title: 'THƯ MỜI TỐT NGHIỆP',
     // TODO: cập nhật thông tin chính thức
     greeting:
-      '5 năm thanh xuân tại HCMUTE sắp khép lại bằng một cột mốc thật đáng nhớ. Kéo xuống cùng mình xem trọn lịch trình ngày tung mũ nhé!',
+      '5 năm thanh xuân tại HCMUTE sắp khép lại bằng một cột mốc thật đáng nhớ. Kéo xuống cùng mình xem trọn lịch trình ngày tốt nghiệp nhé!',
     guestBadgePrefix: 'Thân mời:',
     defaultGuestFallback: 'Thân mời bạn đến chung vui',
     scrollHint: 'Cuộn xuống xem hành trình',
@@ -123,7 +123,7 @@ export const eventConfig: EventConfig = {
 
   finale: {
     // TODO: cập nhật thông tin chính thức
-    headline: 'HẸN GẶP BẠN NGÀY TUNG MŨ!',
+    headline: 'HẸN GẶP BẠN NGÀY TỐT NGHIỆP!',
     // TODO: cập nhật thông tin chính thức
     message:
       'Sự có mặt của bạn là món quà tốt nghiệp tuyệt vời nhất đối với mình. Nhớ sạc đầy pin điện thoại để cùng nhau lưu lại thật nhiều khoảnh khắc rực rỡ tại HCMUTE nhé!',
@@ -156,7 +156,7 @@ export const eventConfig: EventConfig = {
     },
     poseCaptions: {
       schedule:
-        'Nhớ canh đúng khung giờ vàng 10:15 ra sảnh chụp hình tung mũ với mình nha!',
+        'Nhớ canh đúng khung giờ vàng 10:15 ra sảnh chụp hình tốt nghiệp với mình nha!',
       location:
         'Cổng 01 Võ Văn Ngân thẳng tiến — gửi xe xong đi thẳng vào Khu A là gặp liền!',
       finale:
@@ -167,7 +167,7 @@ export const eventConfig: EventConfig = {
       'Nhớ tới chụp hình với mình nha, có hoa càng vui, không hoa vẫn cười hết cỡ!',
       '5 năm cày deadline cuối cùng cũng tới ngày đội mũ cử nhân rồi!',
       'Tới cổng 01 Võ Văn Ngân alo một tiếng là có đội cứu trợ ra đón liền!',
-      'Nhớ canh đúng khung giờ vàng 10:15 để khỏi bị trễ giờ tung mũ nha!',
+      'Nhớ canh đúng khung giờ vàng 10:15 để khỏi bị trễ giờ tốt nghiệp nha!',
       'Sạc đầy pin điện thoại sẵn sàng chụp 1001 kiểu ảnh cùng mình nhé!',
     ],
   },
